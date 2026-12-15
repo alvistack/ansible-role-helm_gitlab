@@ -88,6 +88,9 @@ helm_gitlab_helm_release_values:
       registry: docker.io
       repository: bitnamilegacy/redis
       pullPolicy: IfNotPresent
+    master:
+      persistence:
+        size: 100Gi
     metrics:
       enabled: true
       image:
@@ -109,6 +112,8 @@ helm_gitlab_helm_release_values:
         requests:
           cpu: 50m
           memory: 256Mi
+      persistence:
+        size: 100Gi
     metrics:
       enabled: true
       image:
@@ -126,6 +131,8 @@ helm_gitlab_helm_release_values:
       requests:
         cpu: 50m
         memory: 128Mi
+    persistence:
+      size: 100Gi
     minioMc:
       image: docker.io/minio/mc
       pullPolicy: IfNotPresent
@@ -167,6 +174,8 @@ helm_gitlab_helm_release_values:
         requests:
           cpu: 100m
           memory: 512Mi
+      persistence:
+        size: 100Gi
     gitlab-exporter:
       image:
         repository: registry.gitlab.com/gitlab-org/build/cng/gitlab-exporter
