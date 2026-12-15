@@ -82,6 +82,9 @@ helm_gitlab_helm_release_values:
     enabled: false
   prometheus:
     install: false
+    server:
+      persistentVolume:
+        size: 100Gi
   redis:
     install: true
     image:
@@ -224,6 +227,10 @@ helm_gitlab_helm_release_values:
         requests:
           cpu: 50m
           memory: 128Mi
+      backups:
+        cron:
+          persistence:
+            size: 100Gi
     migrations:
       image:
         repository: registry.gitlab.com/gitlab-org/build/cng/gitlab-toolbox-ce
